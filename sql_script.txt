@@ -1,0 +1,24 @@
+-- Run this script while connected to (localdb)\MSSQLLocalDB.
+-- It creates the pmsdb database and products table if they do not exist.
+
+IF DB_ID(N'pmsdb') IS NULL
+    CREATE DATABASE pmsdb;
+GO
+
+USE pmsdb;
+GO
+
+IF OBJECT_ID(N'dbo.products', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[products] (
+        [Id]          INT           IDENTITY (1, 1) NOT NULL,
+        [Title]       VARCHAR (50)  NOT NULL,
+        [description] VARCHAR (50)  NOT NULL,
+        [image]       VARCHAR (255) NOT NULL,
+        [price]       INT           NOT NULL,
+        [quantity]    INT           NOT NULL,
+        [status]      VARCHAR (150) NOT NULL,
+        CONSTRAINT [PK_products] PRIMARY KEY CLUSTERED ([Id] ASC)
+    );
+END;
+GO
